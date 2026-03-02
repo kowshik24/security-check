@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: security-check-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run -w @security-check/api build
+    startCommand: npm run -w @security-check/api start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+
+  - type: worker
+    name: security-check-worker
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run -w @security-check/worker build
+    startCommand: npm run -w @security-check/worker start
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: security-check-web
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run -w @security-check/web build
+    startCommand: npm run -w @security-check/web start
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        fromService:
+          type: web
+          name: security-check-api
+          property: host

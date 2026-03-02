@@ -1,0 +1,25 @@
+{
+  "name": "security-check",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "npm run -w @security-check/api dev",
+    "dev:api": "npm run -w @security-check/api dev",
+    "dev:worker": "npm run -w @security-check/worker dev",
+    "dev:web": "npm run -w @security-check/web dev",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "typecheck": "npm run -ws typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "prisma": "^6.3.1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/scoring" },
+    { "path": "./packages/reporting" },
+    { "path": "./apps/api" },
+    { "path": "./apps/worker" }
+  ]
+}

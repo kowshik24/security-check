@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Scan {
+  id            String   @id @default(uuid())
+  rootUrl       String
+  includeSubs   Boolean
+  proofMethod   String   @default("none")
+  profile       String
+  authMode      String
+  authToken     String?
+  authCookie    String?
+  requestedBy   String
+  status        String
+  errorMessage  String?
+  createdAt     DateTime @default(now())
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  findings      Finding[]
+  sessions      ScanSession[]
+}
+
+model ScanSession {
+  id         String   @id @default(uuid())
+  scanId     String
+  role       String
+  mode       String
+  token      String?
+  cookie     String?
+  createdAt  DateTime @default(now())
+
+  scan       Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+}
+
+model Finding {
+  id               String   @id @default(uuid())
+  scanId           String
+  title            String
+  description      String
+  risk             String
+  cvss             Float
+  endpoint         String
+  owasp            String?
+  owaspApi         String?
+  requestSnippet   String
+  responseSnippet  String
+  remediation      String
+  createdAt        DateTime @default(now())
+
+  scan             Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+}
